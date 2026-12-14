@@ -1,7 +1,7 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
 // swift-module-flags: -target x86_64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name DTVKYC
-// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
 import AVFoundation
 import CoreLocation
 @_exported import DTVKYC
@@ -43,6 +43,7 @@ import _SwiftConcurrencyShims
   @objc public func setNameAsPerPan(_ value: Swift::String?)
   @objc public func setDobAsPerPan(_ value: Swift::String?)
   @objc public func setFatherNameAsPerPan(_ value: Swift::String?)
+  @objc public func setDigilockerPanDetails(_ value: DTVKYC::DigilockerPanDetails?)
   @objc deinit
 }
 public struct VerificationQuestions : Swift::Codable {
@@ -51,6 +52,16 @@ public struct VerificationQuestions : Swift::Codable {
   public init(question: Swift::String, answer: Swift::String)
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
+}
+@_inheritsConvenienceInitializers @objc public class DigilockerPanDetails : ObjectiveC::NSObject, Swift::Codable {
+  @objc public var getPanFromUser: Swift::Bool
+  @objc public var panNumber: Swift::String?
+  @objc public var nameAsPerPan: Swift::String?
+  @objc override dynamic public init()
+  @objc public init(getPanFromUser: Swift::Bool = false, panNumber: Swift::String? = nil, nameAsPerPan: Swift::String? = nil)
+  @objc deinit
+  public func encode(to encoder: any Swift::Encoder) throws
+  required public init(from decoder: any Swift::Decoder) throws
 }
 @_inheritsConvenienceInitializers @objc @_Concurrency::MainActor @preconcurrency public class DTVKYCVC : UIKit::UIViewController, WebKit::WKNavigationDelegate, DTVKYC::ErrorDialogListener {
   @objc @_Concurrency::MainActor @preconcurrency public static func launch(_ callingVC: UIKit::UIViewController, dtVkycConfig: DTVKYC::DTVKYCConfig, completionHandler: @escaping (DTVKYC::DTVkycException?, [Swift::String : Any]?) -> Swift::Void, eventHandler: (([Swift::String : Any]?) -> Swift::Void)? = nil)

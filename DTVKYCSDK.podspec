@@ -16,7 +16,7 @@ Pod::Spec.new do |spec|
   #
 
   spec.name         = "DTVKYCSDK"
-  spec.version      = "1.0.4"
+  spec.version      = "1.0.5"
   spec.summary      = "DTVKYCSDK is for doing vkyc."
 
   # This description is used to generate tags and improve search results.
@@ -68,7 +68,7 @@ DTVKYCSDK is for doing vkyc. Taking the selfie and PAN and sending to backend fo
   # spec.platform     = :ios, "5.0"
 
   #  When using multiple platforms
-    spec.ios.deployment_target = "12.1"
+    spec.ios.deployment_target = "15.0"
   # spec.osx.deployment_target = "10.7"
   # spec.watchos.deployment_target = "2.0"
   # spec.tvos.deployment_target = "9.0"
